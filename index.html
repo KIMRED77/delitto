@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Terminale Centrale - Polizia di Stato</title>
+  <style>
+    :root {
+      --bg-deep: #040b16;
+      --bg-panel: #0b192e;
+      --bg-card: #102442;
+      --bg-input: #06101f;
+      --blue-primary: #1d63b8;
+      --blue-hover: #2979db;
+      --blue-border: #2c5282;
+      --blue-glow: rgba(41, 121, 219, 0.35);
+      --gold: #e2b842;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --danger-bg: rgba(220, 38, 38, 0.15);
+      --danger-border: #ef4444;
+      --danger-text: #fca5a5;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #0d2344 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 20px 14px 20px;
+      gap: 18px;
+    }
+
+    /* Intestazione Istituzionale Polizia di Stato (nascosta nella schermata intro) */
+    .polizia-header {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(135deg, #0b2d5b 0%, #061833 100%);
+      border: 1px solid #3b6998;
+      border-bottom: 3px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      padding: 14px 24px;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .polizia-logo-box {
+      width: 80px;
+      height: 80px;
+      min-width: 80px;
+      background-color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .polizia-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polizia-logo-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background-color: #0f3566;
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      line-height: 1.25;
+    }
+
+    .polizia-logo-box.missing img {
+      display: none;
+    }
+
+    .polizia-logo-box.missing .polizia-logo-placeholder {
+      display: flex;
+    }
+
+    .polizia-testi {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+    }
+
+    .polizia-sottotitolo {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .polizia-titolo {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .polizia-sistema {
+      font-size: 0.85rem;
+      letter-spacing: 1.2px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Area centrale */
+    .main-area {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Schermata Introduzione: solo logo e tasto ENTRA */
+    .intro-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      width: 100%;
+      max-width: 520px;
+      padding: 12px;
+    }
+
+    .intro-logo-box {
+      width: 260px;
+      height: 260px;
+      background-color: #ffffff;
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8), 0 0 32px rgba(226, 184, 66, 0.28);
+    }
+
+    .intro-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .intro-logo-box.missing img {
+      display: none;
+    }
+
+    .intro-logo-box.missing .polizia-logo-placeholder {
+      display: flex;
+      font-size: 1.1rem;
+    }
+
+    .btn-entra {
+      background: linear-gradient(180deg, var(--blue-hover) 0%, var(--blue-primary) 100%);
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 18px 68px;
+      border: 1px solid #4c8eda;
+      border-bottom: 3px solid var(--gold);
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-entra:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 12px 32px var(--blue-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-entra:active {
+      transform: scale(0.98);
+    }
+
+    /* Schermata Home: 3 moduli moderni affiancati (nascosta all'avvio) */
+    .home-container {
+      display: none;
+      flex-direction: row;
+      gap: 24px;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    .modern-main-btn {
+      flex: 1;
+      min-width: 260px;
+      max-width: 340px;
+      min-height: 175px;
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-panel) 100%);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modern-main-btn:hover,
+    .modern-main-btn:active {
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px var(--blue-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(226, 184, 66, 0.12);
+      border: 1px solid rgba(226, 184, 66, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-label {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    /* Pannello Sezione Moderna */
+    .terminal-panel {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .terminal-panel.wide {
+      max-width: 920px;
+    }
+
+    .panel-header {
+      background: linear-gradient(90deg, #0f294d 0%, #163a6b 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .btn-back-top {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-back-top:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .panel-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Griglia affiancata per le due ricerche della Motorizzazione */
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .sub-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(59, 105, 152, 0.55);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sub-card form {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .sub-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .input-group input {
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 1.05rem;
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 600;
+      background-color: var(--bg-input);
+      color: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="tel"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(226, 184, 66, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--blue-hover) 0%, var(--blue-primary) 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: 1px solid #4c8eda;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-toggle {
+      min-width: 100px;
+      padding: 0 14px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    /* Messaggio scorrevole moderno (tipo marquee) sotto il form segreteria */
+    .marquee-box {
+      width: 100%;
+      overflow: hidden;
+      background-color: rgba(4, 11, 22, 0.82);
+      border: 1px solid rgba(226, 184, 66, 0.45);
+      border-radius: 8px;
+      padding: 8px 0;
+      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      animation: scorrimento-marquee 14s linear infinite;
+    }
+
+    .marquee-box:hover .marquee-text {
+      animation-play-state: paused;
+    }
+
+    @keyframes scorrimento-marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .status-box {
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status-box.error {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 600;
+    }
+
+    .status-box.ok {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #ecfdf5;
+    }
+
+    .status-box.ok strong {
+      color: var(--gold);
+    }
+
+    /* Stile formattato per le trascrizioni della segreteria */
+    .segreteria-header {
+      margin-bottom: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.02rem;
+    }
+
+    .segreteria-header strong {
+      color: var(--gold);
+    }
+
+    .segreteria-body {
+      border-left: 2px dotted rgba(226, 184, 66, 0.75);
+      padding-left: 16px;
+      margin: 0 0 14px 4px;
+      font-style: italic;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+    }
+
+    .segreteria-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-style: italic;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .segreteria-audio-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: rgba(4, 11, 22, 0.72);
+      border: 1px solid rgba(59, 105, 152, 0.55);
+      border-radius: 10px;
+    }
+
+    .segreteria-player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-play-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-style: normal;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #040b16;
+      background: linear-gradient(180deg, #f3d263 0%, var(--gold) 100%);
+      border: 1px solid #f7df8b;
+      border-radius: 8px;
+      padding: 7px 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-play-audio:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-play-audio:active {
+      transform: scale(0.97);
+    }
+
+    .btn-stop-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+    }
+
+    .btn-stop-audio:hover {
+      background: rgba(220, 38, 38, 0.42);
+      color: #ffffff;
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 11px solid #040b16;
+      display: inline-block;
+    }
+
+    .btn-play-audio.playing .play-icon {
+      width: 10px;
+      height: 12px;
+      border: none;
+      border-left: 3.5px solid #040b16;
+      border-right: 3.5px solid #040b16;
+    }
+
+    .audio-meta {
+      font-style: normal;
+      font-size: 0.82rem;
+      font-family: "Consolas", "Courier New", monospace;
+      color: #cbd5e1;
+    }
+
+    .oscilloscopio-canvas {
+      width: 100%;
+      height: 76px;
+      display: block;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #030913 0%, #07152b 100%);
+      border: 1px solid rgba(226, 184, 66, 0.35);
+    }
+
+    .audio-avviso {
+      display: none;
+      font-style: normal;
+      font-size: 0.78rem;
+      color: #fcd34d;
+    }
+
+    /* Tasto ESCI DAL SISTEMA sopra il footer (nascosto nella schermata intro) */
+    .exit-bar {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn-esci-sistema {
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.25) 0%, rgba(153, 27, 27, 0.35) 100%);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      border-radius: 8px;
+      padding: 9px 26px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-esci-sistema:hover {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+    }
+
+    .btn-esci-sistema:active {
+      transform: scale(0.98);
+    }
+
+    /* Footer Istituzionale */
+    .polizia-footer {
+      width: 100%;
+      max-width: 920px;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(59, 105, 152, 0.35);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+      .polizia-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px;
+      }
+      .polizia-testi {
+        text-align: center;
+      }
+      .polizia-titolo {
+        font-size: 1.5rem;
+      }
+      .intro-logo-box {
+        width: 210px;
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- INTESTAZIONE ISTITUZIONALE (visibile solo dopo aver premuto ENTRA) -->
+  <header id="intestazionePolizia" class="polizia-header">
+    <div id="logoBox" class="polizia-logo-box">
+      <img src="logo.png" alt="Logo Polizia di Stato" onerror="document.getElementById('logoBox').classList.add('missing')" />
+      <div class="polizia-logo-placeholder">LOGO.PNG<br>QUADRATO</div>
+    </div>
+    <div class="polizia-testi">
+      <div class="polizia-sottotitolo">Ministero dell'Interno - Dipartimento della Pubblica Sicurezza</div>
+      <div class="polizia-titolo">Polizia di Stato</div>
+      <div class="polizia-sistema">Sistema Informativo Centrale - Accesso Riservato</div>
+    </div>
+  </header>
+
+  <div class="main-area">
+    <!-- SCHERMATA DI INTRODUZIONE: SOLO LOGO E TASTO ENTRA -->
+    <div id="schermataIntro" class="intro-container">
+      <div id="introLogoBox" class="intro-logo-box">
+        <img src="logo.png" alt="Logo Polizia di Stato" onerror="document.getElementById('introLogoBox').classList.add('missing')" />
+        <div class="polizia-logo-placeholder">LOGO.PNG<br>QUADRATO</div>
+      </div>
+      <button type="button" class="btn-entra" onclick="entraNelSistema()">ENTRA</button>
+    </div>
+
+    <!-- SCHERMATA MENU PRINCIPALE (3 MODULI) -->
+    <div id="schermataHome" class="home-container">
+      <button class="modern-main-btn" onclick="apriSezione('archivio')">
+        <span class="btn-badge">Modulo 01</span>
+        <span class="btn-label">Archivio<br>Personale</span>
+      </button>
+      <button class="modern-main-btn" onclick="apriSezione('motorizzazione')">
+        <span class="btn-badge">Modulo 02</span>
+        <span class="btn-label">Motorizzazione<br>Civile</span>
+      </button>
+      <button class="modern-main-btn" onclick="apriSezione('segreteria')">
+        <span class="btn-badge">Modulo 03</span>
+        <span class="btn-label">Registrazioni<br>Segreteria Telefonica<br>Valenti</span>
+      </button>
+    </div>
+
+    <!-- SEZIONE 1: ARCHIVIO PERSONALE -->
+    <div id="finestraArchivio" class="terminal-panel">
+      <div class="panel-header">
+        <span class="panel-title">Archivio Personale · Autenticazione</span>
+        <button class="btn-back-top" onclick="tornaHome()">← Menu Principale</button>
+      </div>
+      <div class="panel-body">
+        <div class="sub-card">
+          <span class="sub-card-title">Credenziali di Accesso</span>
+          <form id="formArchivio" onsubmit="verificaArchivio(event)">
+            <div class="form-row">
+              <label for="idPersonale">ID Personale</label>
+              <div class="input-group">
+                <input type="password" id="idPersonale" autocomplete="off" required />
+                <button type="button" id="btnMostraId" class="btn-secondary btn-toggle" onclick="toggleVisibilita('idPersonale', 'btnMostraId')">Mostra</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="parolaChiave">Parola Chiave</label>
+              <div class="input-group">
+                <input type="password" id="parolaChiave" autocomplete="off" required />
+                <button type="button" id="btnMostraPwd" class="btn-secondary btn-toggle" onclick="toggleVisibilita('parolaChiave', 'btnMostraPwd')">Mostra</button>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="tornaHome()">Annulla</button>
+              <button type="submit" class="btn-primary">Accedi</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="esitoArchivio" class="status-box"></div>
+      </div>
+    </div>
+
+    <!-- SEZIONE 2: MOTORIZZAZIONE CIVILE -->
+    <div id="finestraMotorizzazione" class="terminal-panel wide">
+      <div class="panel-header">
+        <span class="panel-title">Motorizzazione Civile · Banca Dati Veicoli</span>
+        <button class="btn-back-top" onclick="tornaHome()">← Menu Principale</button>
+      </div>
+      <div class="panel-body">
+
+        <div class="search-grid">
+          <!-- Ricerca 1: Nome e Cognome -->
+          <div class="sub-card">
+            <span class="sub-card-title">Ricerca per Intestatario</span>
+            <form onsubmit="cercaPerNome(event)">
+              <div class="form-row">
+                <label for="campoNomeCognome">Nome e Cognome</label>
+                <input type="text" id="campoNomeCognome" autocomplete="off" required />
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary">Cerca Targa</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Ricerca 2: Targa -->
+          <div class="sub-card">
+            <span class="sub-card-title">Ricerca per Targa Veicolo</span>
+            <form onsubmit="cercaPerTarga(event)">
+              <div class="form-row">
+                <label for="campoTarga">Targa (es. CY 117 PR)</label>
+                <input type="text" id="campoTarga" maxlength="9" autocomplete="off" required />
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary">Cerca Intestatario</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="esitoMotorizzazione" class="status-box"></div>
+      </div>
+    </div>
+
+    <!-- SEZIONE 3: REGISTRAZIONI SEGRETERIA TELEFONICA VALENTI -->
+    <div id="finestraSegreteria" class="terminal-panel">
+      <div class="panel-header">
+        <span class="panel-title">Registrazioni Segreteria Telefonica Valenti</span>
+        <button class="btn-back-top" onclick="tornaHome()">← Menu Principale</button>
+      </div>
+      <div class="panel-body">
+        <div class="sub-card">
+          <span class="sub-card-title">Ricerca Registrazione per Numero Telefonico</span>
+          <form onsubmit="cercaSegreteria(event)">
+            <div class="form-row">
+              <label for="campoTelefono">Numero Telefonico</label>
+              <input type="tel" id="campoTelefono" autocomplete="off" placeholder="Inserisci il numero..." required />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" onclick="tornaHome()">Annulla</button>
+              <button type="submit" class="btn-primary">Ascolta / Apri Trascrizione</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Messaggio scorrevole tipo marquee -->
+        <div class="marquee-box" aria-live="polite">
+          <span class="marquee-text">è possibile ascoltare i messaggi anche tramite il telefono.</span>
+        </div>
+
+        <div id="esitoSegreteria" class="status-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASTO ESCI DAL SISTEMA (visibile in tutte le pagine tranne all'inizio) -->
+  <div id="barraUscita" class="exit-bar">
+    <button type="button" class="btn-esci-sistema" onclick="tornaIntro()">ESCI DAL SISTEMA</button>
+  </div>
+
+  <!-- FOOTER CON COPYRIGHT POLIZIA DI STATO -->
+  <footer class="polizia-footer">
+    © Polizia di Stato · Ministero dell'Interno - Dipartimento della Pubblica Sicurezza · Tutti i diritti riservati
+  </footer>
+
+  <script>
+    // =========================================================
+    // VARIABILI CONFIGURABILI IN ALTO: PASSWORD, ID, NOME, STRINGA
+    // =========================================================
+    const PASSWORD_COMUNE = "RPLIAMU";
+    const MESSAGGIO_PREDEFINITO = "L'unione fa la forza.";
+
+    // 1) Elenco ordinato degli ID personali (30 ID)
+    const ID_LISTA = [
+      "K4M", "R8P", "B2L", "T9V", "G5N",
+      "Z1C", "M7D", "F3S", "H6Q", "P0X",
+      "D4W", "L8J", "V2R", "N6K", "C9B",
+      "S1T", "Q5G", "X7Z", "W3H", "J0F",
+      "R6M", "B9P", "T2L", "G8V", "Z4N",
+      "M1C", "F7D", "H3S", "P5Q", "D9X"
+    ];
+
+    // 2) Elenco ordinato dei NOMI associati (lascia null per usare "ID <codice>")
+    const NOME_LISTA = [
+      "Federica Valenti",  // K4M
+      "Marco Velli",       // R8P
+      "Giulia Moretti",    // B2L
+      "Chiara Conti",      // T9V
+      "Marco Ferri",       // G5N
+      "Ivan Rinaldi",      // Z1C
+      "Matteo Costa",      // M7D
+      "Dario Valenti",     // F3S
+      "Elena Riva",        // H6Q
+      "Noemi Colombo",     // P0X
+      "Patti Bianchi",     // D4W
+      "Davide Neri",       // L8J
+      "Sara Lombardi",     // V2R
+      "Luca Gallo",        // N6K
+      "Alice Ferraro",     // C9B
+      "Stefano Marchetti", // S1T
+      "Elisa Santoro",     // Q5G
+      "Paolo Bernardi",    // X7Z
+      "Veronica Cattaneo", // W3H
+      "Simone Pellegrini", // J0F
+      "Anna Ricci",        // R6M
+      "Sara",              // B9P
+      "Luisa",             // T2L
+      null,                // G8V
+      null,                // Z4N
+      null,                // M1C
+      null,                // F7D
+      null,                // H3S
+      null,                // P5Q
+      null                 // D9X
+    ];
+
+    // 3) Elenco ordinato delle STRINGHE (parole/frasi) associate
+    //    I rimanenti senza parola ricevono automaticamente MESSAGGIO_PREDEFINITO
+    const STRINGA_LISTA = [
+      "Nella",
+      "stanza",
+      "delle",
+      "necessità",
+      "la",
+      "trove",
+      "rai",
+      "la",
+      "valigia",
+      "della",
+      "gior",
+      "na",
+      "lista,",
+      "Chiedi",
+      "la",
+      "chiave",
+      null, // Q5G -> default
+      null, // X7Z -> default
+      null, // W3H -> default
+      null, // J0F -> default
+      null, // R6M -> default
+      "I bambini hanno la capacità di unire", // B9P (Sara)
+      "I bambini hanno la capacità di unire"  // T2L (Luisa)
+    ];
+
+    // 4) Elenco registrazioni segreteria telefonica Valenti
+    //    Inserire i numeri SOLO CIFRE (senza spazi o trattini)
+    const DATABASE_SEGRETERIA = {
+      "05368856143388": {
+        mittente: "Messaggio da Ivan Rinaldi",
+        data: "27 dicembre 2026, ore 14:42",
+        testo: "Lorenzo, non giriamoci attorno. I conti con certi giri che tu sai, a Sassuolo, non si chiudono con le parole. La Cooperativa Lo Spino è una famiglia e la famiglia non si tradisce. La famiglia Leo non si tradisce. Ti aspetto puntuale il 31 pomeriggio e porta ciò che è dovuto.",
+        file: "rinaldi.mp3"
+      },
+      "05368856144311": {
+        mittente: "Messaggio da Noemi Colombo",
+        data: "22 dicembre 2026, ore 11:32",
+        testo: "Ciao un cazzo! Mi hai mandato una lettera dall'avvocato per dirmi che non vuoi più vedermi? (risata sarcastica) Neanche i maroni di farlo di persona hai avuto. Fottiti, tu e la tua stramaledetta famiglia! (sospiro) Ma sappilo, non finisce qui.",
+        file: "noemi2.mp3"
+      },
+      "05368856142567": {
+        mittente: "Messaggio da Noemi Colombo",
+        data: "12 dicembre 2026, ore 17:16",
+        testo: "Ciao tesoro, sono io, Noemi, la rossa. (sospiro) Senti, mi sono davvero stufata di tenere segreta la nostra relazione, soprattutto con quella Sara Lombardi. Insomma, ma cosa cazzo vuole quella troia? La vedo sempre confabulare, lanciandomi quelle occhiatine con tuo fratello Dario. Secondo me ambisce a ben altro che sballarsi con lui una sera. (sospiro) Beh, ti saluto. A dopo.",
+        file: "noemi1.mp3"
+      },
+      "05368856148594": {
+        mittente: "Messaggio da Elena Riva",
+        data: "16 dicembre 2025, ore 10:13",
+        testo: "Signor Valenti, sono la dottoressa Riva. (sospiro) La contatto con una certa urgenza in merito ai suoi ultimi esami. Purtroppo, negli ultimi mesi il quadro clinico è peggiorato e la malattia è progredita rapidamente. È necessario che passi in ambulatorio domani mattina, senza rimandare. La aspetto.",
+        file: "riva.mp3"
+      }
+    };
+
+    // Sequenze parziali note della segreteria (senza prefisso/parte iniziale)
+    const SEQUENZE_PARZIALI_SEGRETERIA = ["8594", "2567", "4311", "3388"];
+
+    // Costruzione automatica del dizionario ID -> { nome, stringa }
+    const DATABASE_UTENTI = {};
+    ID_LISTA.forEach((id, index) => {
+      const nome = NOME_LISTA[index] || `ID ${id}`;
+      const stringa = STRINGA_LISTA[index] ? STRINGA_LISTA[index] : MESSAGGIO_PREDEFINITO;
+      DATABASE_UTENTI[id] = { nome, stringa };
+    });
+
+    // =========================================================
+    // AUDIO + OSCILLOSCOPIO IN TEMPO REALE (PULIZIA TOTALE)
+    // =========================================================
+    let audioSegreteria = null;
+    let audioCtx = null;
+    let analyser = null;
+    let dataArray = null;
+    let sourceNode = null;
+    let animazioneOscilloscopio = null;
+    let analisiAttiva = false;
+    let sessioneAudioId = 0;
+
+    function distruggiAudioSegreteria() {
+      sessioneAudioId += 1;
+
+      if (animazioneOscilloscopio) {
+        cancelAnimationFrame(animazioneOscilloscopio);
+        animazioneOscilloscopio = null;
+      }
+
+      if (audioSegreteria) {
+        try {
+          audioSegreteria.pause();
+          audioSegreteria.removeAttribute("src");
+          audioSegreteria.load();
+        } catch (_) {}
+        audioSegreteria = null;
+      }
+
+      if (sourceNode) {
+        try {
+          sourceNode.disconnect();
+        } catch (_) {}
+        sourceNode = null;
+      }
+
+      if (analyser) {
+        try {
+          analyser.disconnect();
+        } catch (_) {}
+        analyser = null;
+      }
+
+      if (audioCtx) {
+        try {
+          audioCtx.close();
+        } catch (_) {}
+        audioCtx = null;
+      }
+
+      dataArray = null;
+      analisiAttiva = false;
+
+      const btn = document.getElementById("btnPlaySegreteria");
+      const label = document.getElementById("labelPlaySegreteria");
+      const meta = document.getElementById("metaAudioSegreteria");
+      const avviso = document.getElementById("avvisoAudioSegreteria");
+      if (btn) btn.classList.remove("playing");
+      if (label) label.textContent = "Play";
+      if (meta && meta.dataset.defaultFile) {
+        meta.textContent = `${meta.dataset.defaultFile} · 00:00`;
+      }
+      if (avviso) {
+        avviso.style.display = "none";
+        avviso.textContent = "";
+      }
+      disegnaLineaRiposoOscilloscopio();
+    }
+
+    function fermaAudioSegreteria() {
+      distruggiAudioSegreteria();
+    }
+
+    function formattaTempo(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function disegnaLineaRiposoOscilloscopio() {
+      const canvas = document.getElementById("oscilloscopioSegreteria");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth || 560;
+      const height = canvas.clientHeight || 76;
+      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // Griglia sottile di sfondo
+      ctx.strokeStyle = "rgba(59, 105, 152, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.stroke();
+
+      // Linea segnale a riposo
+      ctx.strokeStyle = "rgba(226, 184, 66, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.stroke();
+    }
+
+    function avviaLoopOscilloscopio(sessioneAttiva) {
+      const canvas = document.getElementById("oscilloscopioSegreteria");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function render() {
+        if (sessioneAttiva !== sessioneAudioId || !audioSegreteria) {
+          disegnaLineaRiposoOscilloscopio();
+          return;
+        }
+
+        const dpr = window.devicePixelRatio || 1;
+        const width = canvas.clientWidth || 560;
+        const height = canvas.clientHeight || 76;
+        if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        // Linea centrale di riferimento
+        ctx.strokeStyle = "rgba(59, 105, 152, 0.28)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, height / 2);
+        ctx.lineTo(width, height / 2);
+        ctx.stroke();
+
+        if (analyser && dataArray && analisiAttiva && !audioSegreteria.paused) {
+          analyser.getByteTimeDomainData(dataArray);
+
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "#f3d263";
+          ctx.shadowColor = "rgba(226, 184, 66, 0.65)";
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+
+          const sliceWidth = width / dataArray.length;
+          let x = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            const v = dataArray[i] / 128.0;
+            const y = (v * height) / 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            x += sliceWidth;
+          }
+          ctx.lineTo(width, height / 2);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        } else if (!audioSegreteria.paused) {
+          // Modalità grafica simulata quando aperto da file:// per non silenziare l'audio
+          const t = performance.now() * 0.008;
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#f3d263";
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += 4) {
+            const amp = (Math.sin(t * 0.7) * 0.5 + 0.5) * (height * 0.34);
+            const y = height / 2 + Math.sin(x * 0.055 + t) * amp * Math.cos(x * 0.012 - t * 0.4);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        const meta = document.getElementById("metaAudioSegreteria");
+        if (meta && audioSegreteria) {
+          const corrente = formattaTempo(audioSegreteria.currentTime);
+          const totale = formattaTempo(audioSegreteria.duration);
+          const nomeFile = audioSegreteria.dataset.file || "audio.mp3";
+          meta.textContent = `${nomeFile} · ${corrente} / ${totale}`;
+        }
+
+        if (!audioSegreteria.paused) {
+          animazioneOscilloscopio = requestAnimationFrame(render);
+        }
+      }
+
+      if (animazioneOscilloscopio) cancelAnimationFrame(animazioneOscilloscopio);
+      animazioneOscilloscopio = requestAnimationFrame(render);
+    }
+
+    async function togglePlaySegreteria(nomeFile) {
+      if (!nomeFile) return;
+
+      const btn = document.getElementById("btnPlaySegreteria");
+      const label = document.getElementById("labelPlaySegreteria");
+      const avviso = document.getElementById("avvisoAudioSegreteria");
+
+      // Se sta già suonando lo stesso file, metti in pausa senza perdere la posizione
+      if (audioSegreteria && audioSegreteria.dataset.file === nomeFile && !audioSegreteria.paused) {
+        audioSegreteria.pause();
+        if (animazioneOscilloscopio) {
+          cancelAnimationFrame(animazioneOscilloscopio);
+          animazioneOscilloscopio = null;
+        }
+        if (btn) btn.classList.remove("playing");
+        if (label) label.textContent = "Play";
+        disegnaLineaRiposoOscilloscopio();
+        return;
+      }
+
+      // Se esiste un'istanza precedente di un altro file, distruggila prima
+      if (audioSegreteria && audioSegreteria.dataset.file !== nomeFile) {
+        distruggiAudioSegreteria();
+      }
+
+      const sessioneCorrente = sessioneAudioId;
+
+      if (!audioSegreteria) {
+        const nuovoAudio = new Audio();
+        nuovoAudio.preload = "auto";
+        nuovoAudio.src = `${nomeFile}?v=${Date.now()}`;
+        nuovoAudio.dataset.file = nomeFile;
+
+        nuovoAudio.addEventListener("ended", () => {
+          if (sessioneCorrente === sessioneAudioId) {
+            distruggiAudioSegreteria();
+          }
+        });
+
+        nuovoAudio.addEventListener("error", () => {
+          if (sessioneCorrente === sessioneAudioId) {
+            distruggiAudioSegreteria();
+            if (avviso) {
+              avviso.style.display = "block";
+              avviso.textContent = `Impossibile caricare "${nomeFile}". Verifica che il file sia nella stessa cartella di index.html.`;
+            }
+          }
+        });
+
+        audioSegreteria = nuovoAudio;
+      }
+
+      const isFileLocale = window.location.protocol === "file:";
+
+      if (!isFileLocale) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass && !audioCtx) {
+            audioCtx = new AudioContextClass();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            dataArray = new Uint8Array(analyser.fftSize);
+            sourceNode = audioCtx.createMediaElementSource(audioSegreteria);
+            sourceNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            analisiAttiva = true;
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            await audioCtx.resume();
+          }
+        } catch (_) {
+          analisiAttiva = false;
+        }
+      } else {
+        analisiAttiva = false;
+      }
+
+      try {
+        await audioSegreteria.play();
+        if (sessioneCorrente !== sessioneAudioId) return;
+        if (btn) btn.classList.add("playing");
+        if (label) label.textContent = "Pausa";
+        if (avviso) avviso.style.display = "none";
+        avviaLoopOscilloscopio(sessioneCorrente);
+      } catch (_) {
+        if (avviso) {
+          avviso.style.display = "block";
+          avviso.textContent = `Riproduzione bloccata o file "${nomeFile}" non trovato.`;
+        }
+      }
+    }
+
+    // =========================================================
+    // TIMER INATTIVITÀ (30 SECONDI -> TORNA ALLA SCHERMATA INTRO)
+    // =========================================================
+    const TEMPO_INATTIVITA_MS = 30000;
+    let timerInattivita = null;
+
+    function resetTimerInattivita() {
+      if (timerInattivita) {
+        clearTimeout(timerInattivita);
+      }
+      timerInattivita = setTimeout(() => {
+        tornaIntro();
+      }, TEMPO_INATTIVITA_MS);
+    }
+
+    ["mousemove", "mousedown", "keydown", "touchstart", "touchmove", "input", "click"].forEach(evento => {
+      document.addEventListener(evento, resetTimerInattivita, { passive: true });
+    });
+
+    // =========================================================
+    // MOSTRA / NASCONDI PASSWORD E ID
+    // =========================================================
+    function toggleVisibilita(idCampo, idBottone) {
+      const campo = document.getElementById(idCampo);
+      const bottone = document.getElementById(idBottone);
+      if (campo.type === "password") {
+        campo.type = "text";
+        bottone.textContent = "Nascondi";
+      } else {
+        campo.type = "password";
+        bottone.textContent = "Mostra";
+      }
+      campo.focus();
+    }
+
+    // =========================================================
+    // NAVIGAZIONE TRA LE SCHERMATE
+    // =========================================================
+    function tornaIntro() {
+      distruggiAudioSegreteria();
+      resetCampi();
+      if (document.activeElement) {
+        document.activeElement.blur();
+      }
+      document.getElementById("intestazionePolizia").style.display = "none";
+      document.getElementById("barraUscita").style.display = "none";
+      document.getElementById("schermataHome").style.display = "none";
+      document.getElementById("finestraArchivio").style.display = "none";
+      document.getElementById("finestraMotorizzazione").style.display = "none";
+      document.getElementById("finestraSegreteria").style.display = "none";
+      document.getElementById("schermataIntro").style.display = "flex";
+    }
+
+    function entraNelSistema() {
+      document.getElementById("schermataIntro").style.display = "none";
+      document.getElementById("intestazionePolizia").style.display = "flex";
+      document.getElementById("barraUscita").style.display = "flex";
+      document.getElementById("schermataHome").style.display = "flex";
+      resetTimerInattivita();
+    }
+
+    function apriSezione(sezione) {
+      distruggiAudioSegreteria();
+      document.getElementById("schermataIntro").style.display = "none";
+      document.getElementById("schermataHome").style.display = "none";
+      document.getElementById("intestazionePolizia").style.display = "flex";
+      document.getElementById("barraUscita").style.display = "flex";
+      resetCampi();
+      if (sezione === "archivio") {
+        document.getElementById("finestraArchivio").style.display = "block";
+        document.getElementById("idPersonale").focus();
+      } else if (sezione === "motorizzazione") {
+        document.getElementById("finestraMotorizzazione").style.display = "block";
+        document.getElementById("campoNomeCognome").focus();
+      } else if (sezione === "segreteria") {
+        document.getElementById("finestraSegreteria").style.display = "block";
+        document.getElementById("campoTelefono").focus();
+      }
+      resetTimerInattivita();
+    }
+
+    function tornaHome() {
+      distruggiAudioSegreteria();
+      resetCampi();
+      document.getElementById("finestraArchivio").style.display = "none";
+      document.getElementById("finestraMotorizzazione").style.display = "none";
+      document.getElementById("finestraSegreteria").style.display = "none";
+      document.getElementById("intestazionePolizia").style.display = "flex";
+      document.getElementById("barraUscita").style.display = "flex";
+      document.getElementById("schermataHome").style.display = "flex";
+      resetTimerInattivita();
+    }
+
+    function resetCampi() {
+      const pwdInput = document.getElementById("parolaChiave");
+      const idInput = document.getElementById("idPersonale");
+      pwdInput.value = "";
+      idInput.value = "";
+      pwdInput.type = "password";
+      idInput.type = "password";
+      document.getElementById("btnMostraPwd").textContent = "Mostra";
+      document.getElementById("btnMostraId").textContent = "Mostra";
+
+      document.getElementById("campoNomeCognome").value = "";
+      document.getElementById("campoTarga").value = "";
+      document.getElementById("campoTelefono").value = "";
+
+      const esitoA = document.getElementById("esitoArchivio");
+      esitoA.style.display = "none";
+      esitoA.innerHTML = "";
+
+      const esitoM = document.getElementById("esitoMotorizzazione");
+      esitoM.style.display = "none";
+      esitoM.innerHTML = "";
+
+      const esitoS = document.getElementById("esitoSegreteria");
+      esitoS.style.display = "none";
+      esitoS.innerHTML = "";
+    }
+
+    // =========================================================
+    // LOGICA ARCHIVIO PERSONALE
+    // =========================================================
+    function verificaArchivio(e) {
+      e.preventDefault();
+      const pwd = document.getElementById("parolaChiave").value.trim().toUpperCase();
+      const id = document.getElementById("idPersonale").value.trim().toUpperCase();
+      const boxEsito = document.getElementById("esitoArchivio");
+
+      boxEsito.style.display = "block";
+
+      if (pwd !== PASSWORD_COMUNE.toUpperCase() || !DATABASE_UTENTI[id]) {
+        boxEsito.className = "status-box error";
+        if (pwd.length !== 7) {
+          boxEsito.innerHTML = "ACCESSO NEGATO: Parola Chiave o ID Personale non validi.<br>La parola chiave è di 7 lettere.";
+        } else {
+          boxEsito.textContent = "ACCESSO NEGATO: Parola Chiave o ID Personale non validi.";
+        }
+        return;
+      }
+
+      const record = DATABASE_UTENTI[id];
+      boxEsito.className = "status-box ok";
+      boxEsito.innerHTML = `<strong>${record.nome}</strong><br>Promemoria personale: ${record.stringa}`;
+    }
+
+    // =========================================================
+    // LOGICA MOTORIZZAZIONE CIVILE
+    // =========================================================
+    const NOMI_CASUALI = [
+      "Marco", "Luca", "Andrea", "Matteo", "Lorenzo", "Francesco", "Alessandro",
+      "Davide", "Simone", "Federico", "Giulia", "Chiara", "Sara", "Martina",
+      "Elena", "Silvia", "Valentina", "Federica", "Laura", "Paola", "Roberto",
+      "Stefano", "Fabio", "Giorgio", "Alberto", "Claudio", "Massimo", "Enrico"
+    ];
+
+    const COGNOMI_CASUALI = [
+      "Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo",
+      "Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "De Luca",
+      "Mancini", "Costa", "Giordano", "Rizzo", "Lombardi", "Moretti", "Barbieri",
+      "Fontana", "Santoro", "Mariani", "Rinaldi", "Caruso", "Ferrara", "Galli"
+    ];
+
+    function generaTargaCasuale() {
+      const lettere = "ABCDEFGHJKLMNPRSTUVWXYZ";
+      let targa = "";
+      do {
+        const l1 = lettere[Math.floor(Math.random() * lettere.length)];
+        const l2 = lettere[Math.floor(Math.random() * lettere.length)];
+        const num = String(Math.floor(Math.random() * 1000)).padStart(3, "0");
+        const l3 = lettere[Math.floor(Math.random() * lettere.length)];
+        const l4 = lettere[Math.floor(Math.random() * lettere.length)];
+        targa = `${l1}${l2} ${num} ${l3}${l4}`;
+      } while (targa === "CY 117 PR");
+      return targa;
+    }
+
+    function generaNomeCasuale() {
+      let nomeCompleto = "";
+      do {
+        const n = NOMI_CASUALI[Math.floor(Math.random() * NOMI_CASUALI.length)];
+        const c = COGNOMI_CASUALI[Math.floor(Math.random() * COGNOMI_CASUALI.length)];
+        nomeCompleto = `${n} ${c}`;
+      } while (nomeCompleto.toLowerCase() === "carlo vimel");
+      return nomeCompleto;
+    }
+
+    function cercaPerNome(e) {
+      e.preventDefault();
+      const nomeCognome = document.getElementById("campoNomeCognome").value.trim().replace(/\s+/g, " ");
+      const boxEsito = document.getElementById("esitoMotorizzazione");
+
+      let targaRisultato = "";
+      if (nomeCognome.toLowerCase() === "carlo vimel") {
+        targaRisultato = "CY 117 PR";
+      } else {
+        targaRisultato = generaTargaCasuale();
+      }
+
+      boxEsito.style.display = "block";
+      boxEsito.className = "status-box ok";
+      boxEsito.innerHTML = `INTESTATARIO: <strong>${nomeCognome.toUpperCase()}</strong><br>TARGA RILEVATA: <strong>${targaRisultato}</strong>`;
+    }
+
+    function cercaPerTarga(e) {
+      e.preventDefault();
+      const raw = document.getElementById("campoTarga").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const boxEsito = document.getElementById("esitoMotorizzazione");
+
+      if (raw.length < 7) {
+        boxEsito.style.display = "block";
+        boxEsito.className = "status-box error";
+        boxEsito.textContent = "FORMATO TARGA NON VALIDO. Inserire 2 lettere, 3 cifre, 2 lettere (es. CY 117 PR).";
+        return;
+      }
+
+      const targaFormattata = `${raw.slice(0, 2)} ${raw.slice(2, 5)} ${raw.slice(5, 7)}`;
+      let intestatario = "";
+
+      if (targaFormattata === "CY 117 PR") {
+        intestatario = "Carlo Vimel";
+      } else {
+        intestatario = generaNomeCasuale();
+      }
+
+      boxEsito.style.display = "block";
+      boxEsito.className = "status-box ok";
+      boxEsito.innerHTML = `TARGA: <strong>${targaFormattata}</strong><br>INTESTATARIO RILEVATO: <strong>${intestatario.toUpperCase()}</strong>`;
+    }
+
+    // =========================================================
+    // LOGICA SEGRETERIA TELEFONICA VALENTI
+    // =========================================================
+    function cercaSegreteria(e) {
+      e.preventDefault();
+      distruggiAudioSegreteria();
+      const inputGrezzo = document.getElementById("campoTelefono").value.trim();
+      const boxEsito = document.getElementById("esitoSegreteria");
+
+      boxEsito.style.display = "block";
+
+      // 1) Controllo simbolo # come primo carattere
+      if (inputGrezzo.startsWith("#")) {
+        boxEsito.className = "status-box error";
+        boxEsito.textContent = "Fai attenzione: # non deve essere inserito.";
+        return;
+      }
+
+      // 2) Rimuove spazi, trattini e altri caratteri non numerici
+      const numero = inputGrezzo.replace(/\D/g, "");
+
+      // 3) Controllo sequenze parziali note
+      if (SEQUENZE_PARZIALI_SEGRETERIA.includes(numero)) {
+        boxEsito.className = "status-box error";
+        boxEsito.textContent = "Fai attenzione: il numero è corretto ma manca qualcosa prima.";
+        return;
+      }
+
+      // 4) Ricerca esatta nel database
+      if (!numero || !DATABASE_SEGRETERIA[numero]) {
+        boxEsito.className = "status-box error";
+        boxEsito.textContent = "NESSUNA REGISTRAZIONE TROVATA per il numero inserito.";
+        return;
+      }
+
+      const reg = DATABASE_SEGRETERIA[numero];
+      boxEsito.className = "status-box ok";
+      boxEsito.innerHTML = `
+        <div class="segreteria-header">
+          <strong>${reg.mittente}</strong> — ${reg.data}
+        </div>
+        <div class="segreteria-body">
+          ${reg.testo}
+        </div>
+        <div class="segreteria-footer">
+          <span>Fine messaggio.</span>
+        </div>
+        ${reg.file ? `
+          <div class="segreteria-audio-wrap">
+            <div class="segreteria-player-row">
+              <button type="button" id="btnPlaySegreteria" class="btn-play-audio" onclick="togglePlaySegreteria('${reg.file}')">
+                <span class="play-icon" aria-hidden="true"></span>
+                <span id="labelPlaySegreteria">Play</span>
+              </button>
+              <button type="button" class="btn-stop-audio" onclick="distruggiAudioSegreteria()">Stop</button>
+              <span id="metaAudioSegreteria" class="audio-meta" data-default-file="${reg.file}">${reg.file} · 00:00</span>
+            </div>
+            <canvas id="oscilloscopioSegreteria" class="oscilloscopio-canvas"></canvas>
+            <div id="avvisoAudioSegreteria" class="audio-avviso"></div>
+          </div>
+        ` : ""}
+      `;
+
+      disegnaLineaRiposoOscilloscopio();
+    }
+
+    // Avvio timer iniziale
+    resetTimerInattivita();
+  </script>
+</body>
+</html>
